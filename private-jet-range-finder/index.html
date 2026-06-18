@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Private Jet Range Finder</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.9.0/dist/maplibre-gl.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <aside class="panel" aria-label="Range controls">
+      <div class="brand">
+        <img class="brand-logo" src="assets/onlyjets-logo.webp" alt="Only Jets" />
+        <div>
+          <h1>Only Jets Range Finder</h1>
+          <p>Private jet single-tank radius planner</p>
+        </div>
+        <button class="panel-toggle" id="panelToggle" type="button" aria-expanded="true" aria-controls="panelContent">
+          <span class="icon" aria-hidden="true">−</span>
+          Collapse
+        </button>
+      </div>
+      <div class="collapsed-summary" id="collapsedSummary" aria-hidden="true">
+        <div class="summary-pill">
+          <span class="icon" aria-hidden="true">✈</span>
+          <span id="summaryJet">Aircraft</span>
+        </div>
+        <div class="summary-pill">
+          <span class="icon" aria-hidden="true">⌖</span>
+          <span id="summaryAirport">Airport</span>
+        </div>
+      </div>
+
+      <div class="panel-content" id="panelContent">
+        <section class="control-group">
+          <label for="jetSelect"><span class="icon" aria-hidden="true">✈</span>Aircraft</label>
+          <select id="jetSelect"></select>
+          <div class="jet-card">
+            <div>
+              <span class="label"><span class="icon" aria-hidden="true">↗</span>Range</span>
+              <strong id="rangeNm">-</strong>
+            </div>
+            <div>
+              <span class="label"><span class="icon" aria-hidden="true">◉</span>Seats</span>
+              <strong id="seats">-</strong>
+            </div>
+            <div>
+              <span class="label"><span class="icon" aria-hidden="true">▶</span>Cruise</span>
+              <strong id="cruise">-</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="control-group">
+          <label for="airportSearch"><span class="icon" aria-hidden="true">⌖</span>Starting airport</label>
+          <div class="search-box">
+            <input id="airportSearch" type="search" autocomplete="off" placeholder="Search by airport, city, IATA, or ICAO" />
+            <div class="airport-results" id="airportResults" hidden></div>
+          </div>
+          <div class="airport-status" id="airportStatus">Loading airport database...</div>
+        </section>
+
+        <section class="control-group">
+          <label for="customAirportToggle" class="toggle-row">
+            <input type="checkbox" id="customAirportToggle" />
+            <span><span class="icon" aria-hidden="true">⌁</span>Use custom coordinates</span>
+          </label>
+          <div class="coordinate-grid" id="coordinateGrid" hidden>
+            <label>
+              Latitude
+              <input id="latInput" type="number" min="-90" max="90" step="0.0001" />
+            </label>
+            <label>
+              Longitude
+              <input id="lonInput" type="number" min="-180" max="180" step="0.0001" />
+            </label>
+          </div>
+        </section>
+
+        <section class="stat-block">
+          <div>
+            <span class="label"><span class="icon" aria-hidden="true">●</span>Origin</span>
+            <strong id="originName">-</strong>
+          </div>
+          <div>
+            <span class="label"><span class="icon" aria-hidden="true">◌</span>Single-tank coverage</span>
+            <strong id="coverageText">-</strong>
+          </div>
+        </section>
+
+        <section class="reachable">
+          <div class="section-title"><span class="icon" aria-hidden="true">✓</span>Reachable sample airports</div>
+          <ul id="reachableList"></ul>
+        </section>
+      </div>
+    </aside>
+
+    <section class="map-shell" aria-label="Range map">
+      <div class="map-topbar">
+        <div>
+          <span class="eyebrow">Great-circle estimate</span>
+          <h2 id="mapTitle">Select an aircraft and airport</h2>
+        </div>
+        <div class="legend">
+          <span><i class="origin-dot"></i> Origin</span>
+          <span><i class="coverage-fill"></i> Covered area</span>
+          <span><i class="range-line"></i> Max boundary</span>
+        </div>
+      </div>
+
+      <div class="map-wrap">
+        <div id="rangeMap" role="img" aria-labelledby="mapTitle"></div>
+        <div class="map-error" id="mapError" hidden>
+          MapLibre could not load. Check your internet connection, then refresh this page.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/maplibre-gl@5.9.0/dist/maplibre-gl.js"></script>
+  <script src="app.js?v=26"></script>
+</body>
+</html>
